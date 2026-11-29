@@ -13,6 +13,7 @@ import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+import ruined_portal_rebalance.NetherComplexGrid;
 
 /**
  * Reads the structure sets the running world actually loaded.
@@ -40,14 +41,21 @@ public class DatapackRemovesScatter {
 		}
 		context.assertValueEqual(bastionWeight, 4, "bastion_remnant weight");
 		context.assertValueEqual(fortressWeight, 1, "fortress weight");
+		CompoundTag placement = encodedPlacement(complexes.placement());
+		context.assertValueEqual(placement.getIntOr("spacing", -1), NetherComplexGrid.SPACING, "nether_complexes spacing");
+		context.assertValueEqual(placement.getIntOr("separation", -1), NetherComplexGrid.SEPARATION, "nether_complexes separation");
 		context.succeed();
 	}
 
 	private static float frequency(StructurePlacement placement) {
+		return encodedPlacement(placement).getFloatOr("frequency", -1.0F);
+	}
+
+	private static CompoundTag encodedPlacement(StructurePlacement placement) {
 		Tag encoded = StructurePlacement.CODEC.encodeStart(NbtOps.INSTANCE, placement).getOrThrow();
 		if (!(encoded instanceof CompoundTag tag)) {
 			throw new IllegalStateException("structure placement did not encode as a compound");
 		}
-		return tag.getFloatOr("frequency", -1.0F);
+		return tag;
 	}
 }
