@@ -16,7 +16,7 @@ New chunks only. Existing worlds keep vanilla scatter in already generated chunk
 ## Behavior
 
 - Vanilla `ruined_portals` structure set frequency is 0 (no independent scatter).
-- `nether_complexes` weights start at bastion **4** / fortress **1** (vanilla was 3:2). Grid spacing is unchanged.
+- `nether_complexes` weights stay bastion **4** / fortress **1** (vanilla was 3:2). Spacing is **22** chunks (vanilla 27) and separation stays **4**, so a large area has about half again as many fortresses and bastions, and the closest two can start is unchanged. Each one still gets a single paired Overworld ruin.
 - Overworld: datapack structures `ruined_portal_rebalance:paired_portal*` reuse vanilla ruined-portal templates with **surface** setups only (no cave/underground). Placement is `overworld_nether_complex_anchor` (8:1 of the nether exterior landing). Oceans/swamps still use the seafloor setup.
 - Nether inject: after fortress/bastion generate, one incomplete frame **just outside** the bounding box (about 4 blocks from the wall), still within 16 blocks of the seed landing so vanilla portal search links instead of carving a new portal in the center.
 - Testing: `/locate structure #ruined_portal_rebalance:paired_portals` or `/locate structure ruined_portal_rebalance:paired_portal` uses that same landing (seed-only).
@@ -58,5 +58,5 @@ First 26.1 release target: **`26.1-1.0.0`** after UAT. Modrinth project + `MODRI
 - Datapack overrides under `src/main/resources/data/minecraft/worldgen/structure_set/` (silence scatter; nether-complex weights).
 - Datapack structure set `data/ruined_portal_rebalance/worldgen/structure_set/paired_overworld_portals.json` references surface-only `paired_portal*` structures (vanilla `minecraft:ruined_portal` type).
 - `OverworldNetherComplexAnchorPlacement` is the spawn rule those JSON files cannot express alone.
-- `NetherComplexGrid` matches vanilla random_spread (spacing 27, salt `30084232`) and a hashed exterior landing.
+- `NetherComplexGrid` matches that random_spread (spacing 22, separation 4, salt `30084232`) and a hashed exterior landing.
 - `StructureStartMixin` places the Nether ruin after `placeInChunk` via `ExteriorPortalSiting`.

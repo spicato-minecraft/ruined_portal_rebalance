@@ -71,7 +71,7 @@ public final class PairedPortalLocator {
 		}
 		ChunkPos query = ChunkPos.containing(origin);
 		// Vanilla /locate uses a 100-chunk spiral. Paired ruins follow nether_complex
-		// spacing (27 nether chunks ≈ 216 overworld chunks at 8:1), so that cap often
+		// spacing (22 nether chunks ≈ 176 overworld chunks at 8:1), so that cap often
 		// misses the nearest pairing. Always search at least one full nether region
 		// and return that seed landing even if it is farther than 100 chunks.
 		int netherRadius = Math.max(

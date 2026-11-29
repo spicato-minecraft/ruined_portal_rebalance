@@ -6,12 +6,18 @@ import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 
 /**
- * Seed-only replica of vanilla {@code nether_complexes} random_spread (linear),
- * plus a hashed exterior landing used by both dimensions so vanilla portal
+ * Seed-only replica of the {@code nether_complexes} random_spread this mod ships
+ * (linear), plus a hashed exterior landing used by both dimensions so vanilla portal
  * linking (16-block nether POI search) finds the paired ruin.
+ * <p>
+ * Vanilla spacing is 27 chunks. 22 is about half again as many attempts in a large
+ * area, because count scales with 1/spacing^2 ((27/22)^2 is about 1.51).
+ * Separation stays at vanilla 4, so two complexes still cannot start closer than
+ * they could before. That half-again figure is a feel target, not a quota.
  */
 public final class NetherComplexGrid {
-	public static final int SPACING = 27;
+	public static final int SPACING = 22;
+	/** Vanilla minimum. Unchanged so start chunks cannot sit closer than they already could. */
 	public static final int SEPARATION = 4;
 	public static final int SALT = 30084232;
 	public static final int NETHER_CHUNKS_PER_OVERWORLD_REGION = 8;
